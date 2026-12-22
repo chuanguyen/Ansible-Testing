@@ -139,23 +139,25 @@ homepage_dashboard_services:
           icon: "sh-it-tools"
           siteMonitor: "https://it-tools.{{ home_lan_domain }}"
           server: "docker-local"
-          container: "{{ it_tools_container_name }}"
       - "Home Speed Test":
           href: "https://openspeedtest.{{ home_lan_domain }}:{{ open_speedtest_ext_https_port }}"
           description: "Internal speed test"
           icon: "sh-openspeedtest"
           siteMonitor: "https://openspeedtest.{{ home_lan_domain }}:{{ open_speedtest_ext_https_port }}"
           server: "docker-local"
-          container: "{{ open_speedtest_container_name }}"
   - "Admin Management Panels":
-      - "Lexmark Printer":
-          href: "http://printer.{{ home_lan_domain }}"
-          icon: "/images/printer-big.png"
-          ping: "printer.{{ home_lan_domain }}"
-      - "HP Printer":
-          href: "http://printer3.{{ home_lan_domain }}"
-          icon: "/images/printer.png"
-          ping: "printer3.{{ home_lan_domain }}"
+      - "Camera: Front Doorbell":
+          href: "http://doorbell-front.{{ home_lan_domain }}"
+          icon: "mdi-camera-lock"
+          ping: "doorbell-front.{{ home_lan_domain }}"
+      - "Camera: Front Door":
+          href: "http://cam-front-door.{{ home_lan_domain }}"
+          icon: "mdi-camera-lock"
+          ping: "cam-front-door.{{ home_lan_domain }}"
+      - "Camera: Garage":
+          href: "http://cam-garage.{{ home_lan_domain }}"
+          icon: "mdi-camera-lock"
+          ping: "cam-garage.{{ home_lan_domain }}"
   - "Home Automation":
       - "Home Assistant":
           href: "https://home-assistant-001.{{ home_lan_domain }}"
@@ -167,21 +169,18 @@ homepage_dashboard_services:
           description: "Security Cameras"
           icon: "sh-frigate"
           server: "docker-local"
-          container: "{{ frigate_container_name }}"
       - "Zigbee2MQTT":
           href: "https://zigbee2mqtt.{{ home_lan_domain }}"
           description: "Server for Zigbee IOT devices"
           icon: "sh-zigbee2mqtt"
           siteMonitor: "https://zigbee2mqtt.{{ home_lan_domain }}"
           server: "docker-local"
-          container: "{{ zigbee2mqtt_container_name }}"
       - "zwave-js-ui":
           href: "https://zwave.{{ home_lan_domain }}"
           description: "Server for zwave IOT devices"
           icon: "/images/zwave-js-ui.png"
           siteMonitor: "https://zwave.{{ home_lan_domain }}"
           server: "docker-local"
-          container: "{{ zwave_js_ui_container_name }}"
       - "Zigbee-Coordinator":
           href: "http://zigbee-slzb-06u.{{ home_lan_domain }}"
           description: "Zigbee coordinator for devices"
@@ -231,37 +230,17 @@ homepage_dashboard_services:
           icon: "sh-jellyfin"
           siteMonitor: "https://jellyfin.{{ home_lan_domain }}"
           server: "docker-local"
-          container: "{{ jellyfin_container_name }}"
-          widget:
-            type: jellyfin
-            url: "https://jellyfin.{{ home_lan_domain }}"
-            key: "{{ jellyfin_homepage_dashboard_api_key }}"
-            enableBlocks: true # optional, defaults to false
-            enableNowPlaying: true # optional, defaults to true
-            enableUser: true # optional, defaults to false
-            showEpisodeNumber: true # optional, defaults to false
-            expandOneStreamToTwoRows: false # optional, defaults to true
       - "Paperless-ngx":
           href: "https://paperless.{{ home_lan_domain }}"
           description: "Document Library"
           icon: "sh-paperless-ngx"
           siteMonitor: "https://paperless.{{ home_lan_domain }}"
           server: "docker-local"
-          container: "{{ paperless_ngx_container_name }}"
-          widget:
-            type: paperlessngx
-            url: https://paperless.{{ home_lan_domain }}
-            key: "{{ paperless_ngx_admin_api_token }}"
-      - "QuMagie":
-          href: "https://nas1.{{ home_lan_domain }}/qumagie"
+      - "Immich":
+          href: "https://immich.{{ home_lan_domain }}"
           description: "Photos"
           icon: "sh-immich"
-          siteMonitor: "https://nas1.{{ home_lan_domain }}"
-      #   - "Immich":
-      #       href: "https://immich.{{ home_lan_domain }}"
-      #       description: "Photos"
-      #       icon: "sh-immich"
-      #       siteMonitor: "https://immich.{{ home_lan_domain }}"
+          siteMonitor: "https://immich.{{ home_lan_domain }}"
       - "Family NAS":
           href: "https://nas1.{{ home_lan_domain }}"
           description: "Family File Server"
@@ -274,28 +253,24 @@ homepage_dashboard_services:
           icon: "sh-ryot"
           siteMonitor: "https://media-tracker.{{ home_lan_domain }}"
           server: "docker-local"
-          container: "{{ ryot_media_container_name }}"
       - "Digikam":
           href: "https://digikam.{{ home_lan_domain }}"
           description: "Photo Management"
           icon: "/images/digikam.png"
           siteMonitor: "https://digikam.{{ home_lan_domain }}"
           server: "docker-local"
-          container: "{{ digikam_container_name }}"
       - "PDF Editor":
           href: "https://pdf-editor.{{ home_lan_domain }}"
           description: "Tool for managing and editting PDFs"
           icon: "sh-stirling-pdf"
           siteMonitor: "https://pdf-editor.{{ home_lan_domain }}"
           server: "docker-local"
-          container: "{{ stirling_pdf_container_name }}"
       - "MeTube":
           href: "https://metube.{{ home_lan_domain }}"
           description: "Youtube Video / Audio Downloader"
           icon: "sh-metube"
           siteMonitor: "https://metube.{{ home_lan_domain }}"
           server: "docker-local"
-          container: "{{ meTube_container_name }}"
 
 homepage_dashboard_info_widgets:
   - logo:
