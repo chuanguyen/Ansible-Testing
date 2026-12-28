@@ -12,6 +12,10 @@ traefik_config_http_middlewares:
         IPAllowList:
           sourceRange:
             - "{{ home_lan_cidr }}"
+            # Mitigates issue where when I'm remote and IP goes through same host as one running wireguard
+            # Traffic seen is from the Docker bridge IP and isn't accepted unless whitelisted
+            # Docker proxy network for containers
+            - "172.21.0.0/16"
 
 traefik_entrypoint_websecure_proxyProtocol_trustedIPs:
   []
