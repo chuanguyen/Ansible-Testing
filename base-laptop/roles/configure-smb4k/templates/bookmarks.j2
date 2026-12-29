@@ -3,8 +3,7 @@
 {% for share in network_shares %}
     <bookmark profile="" category="{{ family_nas_hostname }}">
         <workgroup>{{ smb_domain }}</workgroup>
-        <url>smb://{{ family_nas_FQDN }}/{{ share }}</url>
-        <login>{{ smb_username }}</login>
+        <url>smb://{{ smb_username }}@{{ family_nas_FQDN }}/{{ share }}</url>
         <ip></ip>
         <label>{{ share }}</label>
     </bookmark>
